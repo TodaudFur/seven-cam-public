@@ -1,0 +1,21 @@
+name: Notify Portfolio Update
+
+on:
+  release:
+    types: [published]
+  push:
+    branches:
+      - main
+    paths:
+      - 'README.md'
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Portfolio Rebuild
+        run: |
+          curl -X POST https://api.github.com/repos/TodaudFur/TodaudFur.github.io/dispatches \
+          -H 'Accept: application/vnd.github.v3+json' \
+          -H 'Authorization: token ${{ secrets.MY_PAT }}' \
+          -d '{"event_type": "update-event"}'
